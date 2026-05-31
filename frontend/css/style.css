@@ -1,0 +1,1610 @@
+/* Import Google Fonts for a VIP & Latest look */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Raleway:wght@300;400;500;600&display=swap');
+
+:root {
+    --primary-color: #A34E7B;
+    /* A subtle, elegant shade for branding */
+    --secondary-color: #F8E8F5;
+    /* A light, complementary color */
+    --text-dark: #333333;
+    --text-light: #666666;
+    --white-color: #ffffff;
+    --light-grey: #f4f4f4;
+}
+
+body {
+    font-family: 'Raleway', sans-serif;
+    /* General text */
+    color: var(--text-dark);
+    line-height: 1.6;
+    background-color: var(--white-color);
+}
+
+.bg-light-grey {
+    background-color: var(--light-grey);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: 'Playfair Display', serif;
+    /* Headings for elegance */
+    color: var(--text-dark);
+    margin-bottom: 1rem;
+}
+
+a {
+    text-decoration: none;
+    color: var(--primary-color);
+}
+
+a:hover {
+    color: var(--text-dark);
+}
+
+/* Custom button styles */
+.btn-primary-custom {
+    background-color: var(--primary-color);
+    color: var(--white-color);
+    border: 1px solid var(--primary-color);
+    padding: 0.75rem 1.5rem;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+.btn-primary-custom:hover {
+    background-color: var(--text-dark);
+    border-color: var(--text-dark);
+    color: var(--white-color);
+}
+
+/* Floating WhatsApp Icon */
+.whatsapp-float,
+.spin-wheel-float {
+    position: fixed;
+    bottom: 20px;
+    background-color: #25d366;
+    /* WhatsApp Green */
+    color: white;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+
+.whatsapp-float {
+    right: 20px;
+}
+
+.spin-wheel-float {
+    left: 20px;
+    background-color: var(--primary-color);
+    /* Match theme color */
+}
+
+.whatsapp-float:hover {
+    background-color: #128C7E;
+    transform: scale(1.1);
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.spin-wheel-float:hover {
+    background-color: var(--text-dark);
+    transform: scale(1.1);
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+
+/* --- Spin Wheel Styling --- */
+.wheel-container {
+    width: 300px;
+    height: 300px;
+    margin: 0 auto;
+    border-radius: 50%;
+    overflow: hidden;
+    position: relative;
+    border: 5px solid var(--primary-color);
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+}
+
+#wheelCanvas {
+    display: block;
+    transition: transform 5s cubic-bezier(0.2, 0.9, 0.3, 1);
+    /* Smooth spin animation */
+}
+
+.wheel-arrow {
+    width: 0;
+    height: 0;
+    border-left: 15px solid transparent;
+    border-right: 15px solid transparent;
+    border-top: 30px solid var(--text-dark);
+    /* Dark arrow */
+    position: absolute;
+    top: -10px;
+    /* Position above the wheel */
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+}
+
+/* Modal specific adjustments */
+#spinWheelModal .modal-content {
+    background-color: var(--white-color);
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+}
+
+#spinWheelModal .modal-header {
+    justify-content: flex-end;
+    /* Move close button to right */
+}
+
+#spinWheelModal .modal-body {
+    padding-top: 0;
+}
+
+
+
+/* Navigation Bar Styling */
+.navbar-brand {
+    font-family: 'Playfair Display', serif;
+    /* Brand name font */
+}
+
+.navbar .nav-link {
+    font-weight: 500;
+    color: var(--text-dark);
+    margin: 0 10px;
+    position: relative;
+    padding-bottom: 5px;
+    /* Space for underline effect */
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+    color: var(--primary-color);
+}
+
+/* Underline effect for nav links */
+.navbar .nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    background-color: var(--primary-color);
+    left: 50%;
+    bottom: 0;
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+
+.navbar .nav-link:hover::after,
+.navbar .nav-link.active::after {
+    width: 100%;
+}
+
+.navbar .dropdown-menu {
+    border: none;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    padding: 10px 0;
+}
+
+.navbar .dropdown-item {
+    color: var(--text-dark);
+    padding: 8px 20px;
+    transition: background-color 0.2s ease;
+}
+
+.navbar .dropdown-item:hover {
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+}
+
+/* Hero Section Styling - Updated for Slideshow */
+#hero {
+    min-height: 70vh;
+    /* Minimum height for visibility */
+    position: relative;
+    overflow: hidden;
+    /* Hide overflowing slides */
+    display: flex;
+    /* Use flexbox to center content */
+    align-items: center;
+    /* Vertically center content */
+    justify-content: center;
+    /* Horizontally center content */
+}
+
+
+
+.hero-slideshow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    /* Behind the content and overlay */
+}
+
+.hero-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    /* Hidden by default */
+    transition: opacity 1.5s ease-in-out;
+    /* Smooth fade effect */
+}
+
+.hero-slide.active {
+    opacity: 1;
+    /* Show active slide */
+}
+
+/* Ensure content is above overlay and slides */
+#hero .container {
+    z-index: 2;
+    /* Content needs to be higher than overlay (z-index: 1) and slides (z-index: 0) */
+}
+
+/* Responsive adjustments for Hero Section - Keep existing */
+@media (max-width: 768px) {
+    #hero h1 {
+        font-size: 2.5rem;
+    }
+
+    #hero p {
+        font-size: 1rem;
+    }
+
+    #hero {
+        min-height: 50vh;
+    }
+}
+
+
+/* --- Nested Dropdown Styling --- */
+
+/* Base styles for dropdown-submenu */
+.dropdown-submenu {
+    position: relative;
+}
+
+/* On desktop (larger screens), enable hover effect */
+@media (min-width: 992px) {
+    .dropdown-submenu:hover>.dropdown-menu {
+        display: block;
+        /* Show submenu on hover */
+        left: 100%;
+        /* Position to the right of parent */
+        top: 0;
+        margin-top: -1px;
+        /* Align perfectly */
+    }
+
+    /* Style for the arrow to rotate on hover */
+    .dropdown-submenu:hover>.dropdown-item.dropdown-toggle::after {
+        transform: rotate(90deg);
+    }
+}
+
+/* For mobile/smaller screens, hide by default, JS will toggle display */
+@media (max-width: 991.98px) {
+    .dropdown-submenu>.dropdown-menu {
+        position: static;
+        /* Stack vertically */
+        float: none;
+        width: 100%;
+        margin-top: 0;
+        box-shadow: none;
+        border-top: 1px solid var(--light-grey);
+        padding-left: 15px;
+        /* Indent for visual hierarchy */
+
+        /* Hide by default, JS will toggle display */
+        display: none;
+    }
+}
+
+
+/* General dropdown-toggle arrow style (for both desktop & mobile) */
+.dropdown-item.dropdown-toggle::after {
+    display: inline-block;
+    margin-left: .255em;
+    vertical-align: .255em;
+    content: "";
+    border-top: .3em solid transparent;
+    border-right: 0;
+    border-bottom: .3em solid transparent;
+    border-left: .3em solid;
+    transition: transform 0.2s ease-in-out;
+}
+
+/* Rotate arrow for open state on mobile */
+@media (max-width: 991.98px) {
+    .dropdown-submenu.show>.dropdown-item.dropdown-toggle::after {
+        transform: rotate(90deg);
+    }
+}
+
+
+
+/* --- Cart Page Specific Styles --- */
+
+/* Ensure payment logos are consistently sized */
+.payment-logo {
+    max-width: 50px;
+    /* Adjust as needed */
+    height: 30px;
+    /* Adjust as needed, maintaining aspect ratio */
+    object-fit: contain;
+    /* Ensures the whole logo is visible */
+    display: block;
+    /* Centers the image */
+    margin: 0 auto 8px auto;
+    /* Centers and adds spacing */
+}
+
+/* Style for individual payment option buttons */
+.payment-option {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    border-radius: 8px;
+    transition: all 0.2s ease-in-out;
+    min-width: 120px;
+    /* Ensure buttons have a minimum width */
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--text-color);
+    /* Inherit text color */
+    border: 1px solid var(--border-color);
+    /* Use variable for border */
+}
+
+.payment-option:hover {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.payment-option:hover .payment-logo {
+    filter: brightness(0) invert(1);
+    /* Makes logos white on hover */
+}
+
+/* Style for selected payment method feedback */
+#selectedPaymentMethod {
+    min-height: 24px;
+    /* Prevent layout shift */
+    color: var(--primary-color);
+}
+
+/* Coupon input and message styling */
+#couponMessage {
+    min-height: 20px;
+    /* Prevent layout jumping */
+    font-size: 0.875rem;
+}
+
+/* Gift Message container styling */
+#giftMessageContainer {
+    transition: all 0.3s ease-in-out;
+}
+
+/* Cart table adjustments for readability */
+#cart-items-container img {
+    border-radius: 5px;
+    border: 1px solid var(--border-color-light);
+}
+
+.cart-quantity-input {
+    max-width: 70px;
+    text-align: center;
+}
+
+/* Responsive Table enhancements (Bootstrap's table-responsive is good, but custom tweaks) */
+@media (max-width: 767.98px) {
+    .table-responsive .table {
+        border: 0;
+    }
+
+    .table-responsive thead {
+        display: none;
+        /* Hide table headers on small screens */
+    }
+
+    .table-responsive tbody,
+    .table-responsive tr,
+    .table-responsive td {
+        display: block;
+        /* Make table elements behave like block elements */
+        width: 100%;
+    }
+
+    .table-responsive tr {
+        margin-bottom: 1rem;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        padding: 10px 0;
+    }
+
+    .table-responsive td {
+        text-align: right !important;
+        padding-left: 50%;
+        /* Make space for pseudo-elements */
+        position: relative;
+        border: none;
+        /* Remove individual cell borders */
+        padding-top: 8px;
+        padding-bottom: 8px;
+    }
+
+    .table-responsive td::before {
+        content: attr(data-label);
+        /* Use data-label for content */
+        position: absolute;
+        left: 10px;
+        width: calc(50% - 20px);
+        /* Adjust width */
+        padding-right: 10px;
+        white-space: nowrap;
+        text-align: left;
+        font-weight: bold;
+        color: var(--text-color-light);
+    }
+
+    /* Specific adjustments for quantity controls */
+    .table-responsive td:nth-child(3) {
+        /* Quantity column */
+        text-align: center !important;
+        display: flex;
+        justify-content: flex-end;
+        /* Push to right initially */
+        align-items: center;
+        padding-right: 15px;
+        /* Add padding to match others */
+    }
+
+    .table-responsive td:nth-child(3) .d-flex {
+        justify-content: flex-end;
+        /* Align buttons to the right */
+        width: auto;
+        /* Take natural width */
+    }
+
+    .table-responsive td:nth-child(3)::before {
+        left: 10px;
+        width: auto;
+        flex-grow: 1;
+        /* Allow label to take space */
+        text-align: left;
+    }
+
+    /* Hide the default quantity input for better mobile layout */
+    .table-responsive td:nth-child(3) .form-control {
+        margin: 0 8px;
+        /* Adjust margin for smaller screens */
+    }
+
+
+    /* Center the total and remove buttons correctly */
+    .table-responsive td.text-end {
+        text-align: right !important;
+    }
+
+    .table-responsive td:first-child {
+        /* Product name column */
+        text-align: left !important;
+        padding-left: 15px;
+        /* Adjust padding */
+    }
+
+    .table-responsive td:first-child::before {
+        display: none;
+        /* Hide label for the product image/name */
+    }
+
+    .table-responsive td:first-child .d-flex {
+        justify-content: flex-start;
+    }
+
+    /* Adjust padding for the remove button */
+    .table-responsive td:last-child {
+        padding-right: 15px;
+    }
+}
+
+
+/* Dark mode compatibility for cart elements */
+body.dark-mode .payment-option {
+    background-color: var(--dark-bg-card);
+    border-color: var(--dark-border-color);
+    color: var(--dark-text-color);
+}
+
+body.dark-mode .payment-option:hover {
+    background-color: var(--primary-color);
+    /* Keep primary color for hover */
+    color: white;
+}
+
+body.dark-mode .payment-option:hover .payment-logo {
+    filter: brightness(0) invert(1);
+}
+
+body.dark-mode #cart-summary .list-group-item,
+body.dark-mode #cart-items-container,
+body.dark-mode .card-header {
+    background-color: var(--dark-bg-card);
+    color: var(--dark-text-color);
+    border-color: var(--dark-border-color);
+}
+
+body.dark-mode #cart-empty-state .text-muted,
+body.dark-mode .card-body .text-muted {
+    color: var(--dark-text-color-light) !important;
+}
+
+body.dark-mode #couponCodeInput {
+    background-color: var(--dark-input-bg);
+    border-color: var(--dark-border-color);
+    color: var(--dark-text-color);
+}
+
+body.dark-mode #couponCodeInput::placeholder {
+    color: var(--dark-text-color-light);
+}
+
+body.dark-mode #giftMessage {
+    background-color: var(--dark-input-bg);
+    border-color: var(--dark-border-color);
+    color: var(--dark-text-color);
+}
+
+body.dark-mode #giftMessage::placeholder {
+    color: var(--dark-text-color-light);
+}
+
+body.dark-mode .table-responsive tr {
+    background-color: var(--dark-bg-card);
+    border-color: var(--dark-border-color);
+}
+
+body.dark-mode .table-responsive td::before {
+    color: var(--dark-text-color-light);
+}
+
+/* Ensure card backgrounds are consistent in dark mode */
+body.dark-mode .card {
+    background-color: var(--dark-bg-card);
+    border-color: var(--dark-border-color);
+}
+
+body.dark-mode .card-body,
+body.dark-mode .card-header {
+    background-color: var(--dark-bg-card);
+    color: var(--dark-text-color);
+}
+
+
+
+
+
+/* --- Back to Top Button Styling --- */
+.back-to-top-btn {
+    position: fixed;
+    bottom: 25px;
+    /* Distance from bottom */
+    right: 1430px;
+    /* Distance from right */
+    width: 45px;
+    height: 45px;
+    display: flex;
+    /* Use flexbox for centering icon */
+    justify-content: center;
+    align-items: center;
+    font-size: 1.2rem;
+    color: white;
+    /* Icon color */
+    background-color: var(--primary-color);
+    /* Use your primary color */
+    border: none;
+    border-radius: 50%;
+    /* Makes it perfectly round */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    z-index: 1050;
+    /* Ensure it's above most content, below modals */
+    transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+}
+
+/* Optional: Hover effect */
+.back-to-top-btn:hover {
+    background-color: var(--secondary-color);
+    /* A slightly different color on hover */
+    transform: translateY(-3px);
+    /* Lifts the button slightly */
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* Hide by default (d-none class handles initial state in JS) */
+.back-to-top-btn.d-none {
+    opacity: 0;
+    pointer-events: none;
+    /* Make it unclickable when hidden */
+}
+
+
+
+/* --- Dark Mode Specific Styles --- */
+
+/* Base dark mode variables (optional, but good for consistency) */
+:root {
+    --primary-color-light: #A34E7B;
+    /* Your original primary color */
+    --secondary-color-light: #F8E8F5;
+    /* Your original secondary color */
+    --text-dark-light: #333333;
+    /* Your original dark text color */
+    --text-light-light: #666666;
+    /* Your original light text color */
+    --white-color-light: #ffffff;
+    /* Your original white color */
+    --light-grey-light: #f4f4f4;
+    /* Your original light grey */
+
+    /* Dark Mode specific variables - for easier adjustments */
+    --primary-color-dark: #C67BA6;
+    /* Lighter primary for contrast in dark mode */
+    --secondary-color-dark: #3A2F37;
+    /* Darker, complementary shade */
+    --text-dark-mode: #E0E0E0;
+    /* Light text for dark backgrounds */
+    --background-dark: #121212;
+    /* Main dark background */
+    --card-background-dark: #1e1e1e;
+    /* Slightly lighter dark for cards/elements */
+    --border-dark: #333333;
+    /* Darker borders */
+    --shadow-dark: rgba(0, 0, 0, 0.4);
+    /* Darker shadows */
+    --navbar-dark: #1e1e1e;
+    /* Specific navbar background in dark mode */
+}
+
+/* Global transitions for a smooth theme change */
+body {
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* Apply dark mode to the body and main elements */
+body.dark-mode {
+    background-color: var(--background-dark);
+    color: var(--text-dark-mode);
+}
+
+/* Navbar in dark mode */
+body.dark-mode .navbar {
+    background-color: var(--navbar-dark) !important;
+    /* Use !important to override Bootstrap's bg-white */
+    box-shadow: 0 2px 10px var(--shadow-dark);
+    border-bottom: 1px solid var(--border-dark);
+    /* Add a subtle border */
+}
+
+body.dark-mode .navbar-brand .fw-bold.fs-4 {
+    /* Targeting your brand text */
+    color: var(--primary-color-dark) !important;
+    /* Override original primary-color */
+}
+
+body.dark-mode .navbar .nav-link {
+    color: var(--text-dark-mode);
+    /* General nav links */
+}
+
+body.dark-mode .navbar .nav-link:hover,
+body.dark-mode .navbar .nav-link.active {
+    color: var(--primary-color-dark);
+    /* Highlight color */
+}
+
+body.dark-mode .navbar .nav-link::after {
+    /* Underline effect */
+    background-color: var(--primary-color-dark);
+}
+
+/* Dropdown menus in dark mode */
+body.dark-mode .navbar .dropdown-menu {
+    background-color: var(--card-background-dark);
+    box-shadow: 0 5px 15px var(--shadow-dark);
+    border: 1px solid var(--border-dark);
+}
+
+body.dark-mode .navbar .dropdown-item {
+    color: var(--text-dark-mode);
+}
+
+body.dark-mode .navbar .dropdown-item:hover {
+    background-color: var(--secondary-color-dark);
+    color: var(--primary-color-dark);
+}
+
+/* Hero Section text and overlay in dark mode */
+body.dark-mode #hero h1,
+body.dark-mode #hero p {
+    color: var(--text-dark-mode);
+    /* Ensures text on hero is readable */
+}
+
+body.dark-mode #hero .bg-dark.opacity-50 {
+    /* Adjust overlay opacity or color if needed for dark mode, currently 50% dark overlay.
+       You might want a slightly different tone for dark mode hero overlay.
+       For example, a darker grey instead of pure black: */
+    background-color: rgba(0, 0, 0, 0.7);
+}
+
+
+/* Buttons in dark mode */
+body.dark-mode .btn-primary-custom {
+    background-color: var(--primary-color-dark);
+    border-color: var(--primary-color-dark);
+    color: var(--background-dark);
+    /* Darker text for a light button */
+}
+
+body.dark-mode .btn-primary-custom:hover {
+    background-color: var(--text-dark-mode);
+    border-color: var(--text-dark-mode);
+    color: var(--background-dark);
+}
+
+/* Toggle button specific */
+body.dark-mode #modeToggle {
+    background-color: var(--primary-color-dark);
+    border-color: var(--primary-color-dark);
+    color: var(--background-dark);
+}
+
+body.dark-mode #modeToggle:hover {
+    background-color: var(--primary-color-light);
+    /* Hover to original primary */
+    border-color: var(--primary-color-light);
+    color: var(--white-color-light);
+}
+
+#modeToggle {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+
+/* Floating icons (WhatsApp, Spin Wheel) */
+body.dark-mode .whatsapp-float {
+    background-color: #1a7a40;
+    /* Darker WhatsApp green */
+    color: var(--text-dark-mode);
+}
+
+body.dark-mode .whatsapp-float:hover {
+    background-color: #11572c;
+}
+
+body.dark-mode .spin-wheel-float {
+    background-color: var(--primary-color-dark);
+    color: var(--text-dark-mode);
+}
+
+body.dark-mode .spin-wheel-float:hover {
+    background-color: var(--text-dark-mode);
+}
+
+/* Footer (assuming you'll add one later with a .footer class) */
+body.dark-mode .footer {
+    background-color: var(--card-background-dark);
+    color: var(--text-dark-mode);
+    border-top: 1px solid var(--border-dark);
+}
+
+body.dark-mode .footer a {
+    color: var(--primary-color-dark);
+}
+
+body.dark-mode .footer a:hover {
+    color: var(--text-dark-mode);
+}
+
+/* General card/section backgrounds */
+body.dark-mode #why-choose-us,
+/* Specific section */
+body.dark-mode .bg-light-grey {
+    background-color: var(--background-dark) !important;
+    /* Important for bg-light-grey override */
+}
+
+body.dark-mode .card,
+body.dark-mode .modal-content {
+    background-color: var(--card-background-dark);
+    color: var(--text-dark-mode);
+    border-color: var(--border-dark);
+    box-shadow: 0 4px 15px var(--shadow-dark);
+    /* Enhance dark mode shadow */
+}
+
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode h4,
+body.dark-mode h5,
+body.dark-mode h6 {
+    color: var(--text-dark-mode);
+}
+
+body.dark-mode .card-text.text-muted {
+    /* Adjust muted text in cards */
+    color: var(--text-light-mode) !important;
+    /* Assuming a dark mode muted color */
+}
+
+body.dark-mode .fa-gem,
+/* Icons in "Why Choose Us" */
+body.dark-mode .fa-splotch,
+body.dark-mode .fa-truck-fast,
+body.dark-mode .fa-heart {
+    color: var(--primary-color-dark) !important;
+    /* Ensure icons match new primary */
+}
+
+/* Newsletter Modal */
+body.dark-mode .newsletter-browse-link {
+    color: var(--text-light-mode) !important;
+}
+
+body.dark-mode .form-control {
+    /* Input fields */
+    background-color: var(--background-dark);
+    color: var(--text-dark-mode);
+    border-color: var(--border-dark);
+}
+
+body.dark-mode .form-control::placeholder {
+    color: var(--text-light-mode);
+    opacity: 0.7;
+}
+
+
+/* Spin Wheel Modal */
+body.dark-mode #spinWheelModal .wheel-arrow {
+    border-top: 30px solid var(--text-dark-mode);
+    /* Adjust arrow color */
+}
+
+body.dark-mode .text-success {
+    /* For spin result message */
+    color: var(--primary-color-dark) !important;
+    /* Using primary-color for success in dark mode */
+}
+
+/* Any other specific elements that need dark mode styling: */
+/* For Bootstrap's default text-muted if not already covered */
+body.dark-mode .text-muted {
+    color: #b0b0b0 !important;
+    /* Lighter muted text for dark backgrounds */
+}
+
+/* Existing utility classes */
+.dark-mode .bg-white {
+    background-color: var(--card-background-dark) !important;
+}
+
+/* Make sure any text that relies on default body color also updates */
+.dark-mode p,
+.dark-mode span {
+    color: inherit;
+    /* Inherit from body to ensure consistency */
+}
+
+
+
+
+
+/* apni css ki file mn last mn add krdo */
+
+
+/* --- ADMIN PANEL SPECIFIC STYLING --- */
+
+/* Admin Login Page */
+/* Ensure these admin specific body styles ONLY apply to admin pages */
+body.admin-login-page {
+    font-family: 'Raleway', sans-serif;
+    /* Removed background-color here, so body.dark-mode can control it */
+    display: flex;
+    /* Make body a flex container */
+    flex-direction: column;
+    /* Stack children vertically */
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+}
+
+/* Styling for the wrapper around the login form */
+.admin-login-wrapper {
+    flex-grow: 1;
+    /* Allows this div to take up all available space */
+    display: flex;
+    /* Make this wrapper a flex container */
+    justify-content: center;
+    /* Center horizontally */
+    align-items: center;
+    /* Center vertically */
+    padding: 20px;
+    /* Add some padding around the form */
+}
+
+/* ... rest of your admin-specific styling ... */
+.login-container {
+    background-color: var(--white-color);
+
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    width: 350px;
+    max-width: 90%;
+    /* Responsive adjustment */
+    text-align: center;
+}
+
+.login-container h2 {
+    margin-bottom: 25px;
+    color: var(--text-dark);
+    font-family: 'Playfair Display', serif;
+}
+
+.login-form .form-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.login-form label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-dark);
+    font-weight: bold;
+}
+
+.login-form input[type="text"],
+.login-form input[type="password"],
+.login-form input[type="email"],
+/* For admin product forms */
+.login-form input[type="number"],
+.login-form textarea,
+.login-form select {
+    width: 100%;
+    /* Adjust width to fill container */
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 16px;
+    box-sizing: border-box;
+    /* Include padding and border in element's total width and height */
+    background-color: var(--white-color);
+    color: var(--text-dark);
+}
+
+.login-form button[type="submit"] {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 17px;
+    width: 100%;
+    transition: background-color 0.3s ease;
+}
+
+.login-form button[type="submit"]:hover {
+    background-color: var(--text-dark);
+}
+
+.error-message {
+    color: #dc3545;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+
+/* Admin Dashboard Page */
+body.admin-page {
+    font-family: 'Raleway', sans-serif;
+
+    margin: 0;
+    padding: 20px;
+    /* Specific padding for admin dashboard */
+    box-sizing: border-box;
+    /* Ensures padding is included in element's total width/height */
+}
+
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.admin-header h1 {
+    cursor: default;
+    margin: 0;
+    color: var(--text-dark);
+    font-family: 'Playfair Display', serif;
+}
+
+.admin-header button#adminLogoutBtn {
+    background-color: #dc3545;
+    /* Red for danger/logout */
+    color: white;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+}
+
+.admin-header button#adminLogoutBtn:hover {
+    background-color: #c82333;
+}
+
+.product-management {
+
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.product-management h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    cursor: default;
+    color: var(--text-dark);
+    border-bottom: 1px solid #eee;
+    padding-bottom: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'Playfair Display', serif;
+}
+
+.add-product-btn {
+    background-color: #28a745;
+    /* Green for success/add */
+    color: white;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: background-color 0.3s ease;
+}
+
+.add-product-btn:hover {
+    background-color: #218838;
+}
+
+#productListContainer {
+    margin-top: 20px;
+    overflow-x: auto;
+    /* For responsive tables on smaller screens */
+}
+
+/* Basic table styles for product listing */
+#productList {
+    cursor: default;
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    min-width: 600px;
+    /* Ensure table isn't too squished */
+}
+
+#productList th,
+#productList td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: left;
+}
+
+#productList th {
+    background-color: var(--secondary-color);
+    font-weight: bold;
+    color: var(--text-dark);
+}
+
+#productList tr:nth-child(even) {
+    background-color: var(--light-grey);
+}
+
+#productList .action-buttons button {
+    padding: 6px 10px;
+    margin-right: 5px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+#productList .action-buttons .edit-btn {
+    background-color: #ffc107;
+    /* Warning yellow for edit */
+    color: #333;
+}
+
+#productList .action-buttons .edit-btn:hover {
+    background-color: #e0a800;
+}
+
+#productList .action-buttons .delete-btn {
+    background-color: #dc3545;
+    /* Danger red for delete */
+    color: white;
+}
+
+#productList .action-buttons .delete-btn:hover {
+    background-color: #c82333;
+}
+
+/* Modal for Add/Edit Product */
+#adminProductModal .modal-content {
+
+    color: var(--text-dark);
+    border-radius: 8px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+#adminProductModal .modal-header {
+    border-bottom: 1px solid #eee;
+    padding: 15px 20px;
+}
+
+#adminProductModal .modal-title {
+    color: var(--primary-color);
+    font-family: 'Playfair Display', serif;
+}
+
+#adminProductModal .modal-body .form-group {
+    margin-bottom: 15px;
+}
+
+#adminProductModal .modal-body label {
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+#adminProductModal .modal-footer {
+    border-top: 1px solid #eee;
+    padding: 15px 20px;
+}
+
+#adminProductModal .btn-secondary {
+    background-color: #6c757d;
+    border-color: #6c757d;
+    color: white;
+}
+
+#adminProductModal .btn-secondary:hover {
+    background-color: #5a6268;
+    border-color: #545b62;
+}
+
+#adminProductModal .btn-success {
+    background-color: #28a745;
+    border-color: #28a745;
+    color: white;
+}
+
+#adminProductModal .btn-success:hover {
+    background-color: #218838;
+    border-color: #1e7e34;
+}
+
+/* Ensure images in product list fit */
+#productList td img {
+    max-width: 50px;
+    max-height: 50px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+/* Responsive adjustments for admin pages */
+@media (max-width: 768px) {
+    body.admin-page {
+        padding: 10px;
+    }
+
+    .admin-header,
+    .product-management {
+        padding: 15px;
+    }
+
+    .admin-header h1 {
+        font-size: 1.8rem;
+    }
+
+    .admin-header button#adminLogoutBtn,
+    .add-product-btn {
+        font-size: 14px;
+        padding: 8px 12px;
+    }
+
+    #productList th,
+    #productList td {
+        font-size: 14px;
+        padding: 8px;
+    }
+
+    #productList .action-buttons button {
+        padding: 5px 8px;
+        font-size: 13px;
+    }
+}
+
+
+/* --- END ADMIN PANEL SPECIFIC STYLING --- */
+
+
+
+
+/* ==================== */
+/* Improved Delete Button Styles */
+/* ==================== */
+
+.delete-btn-custom {
+    background: none;
+    border: none;
+    color: #dc3545;
+    font-size: 1.2rem;
+    padding: 8px 12px;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+}
+
+.delete-btn-custom:hover {
+    background-color: #dc3545;
+    color: white;
+    transform: scale(1.1);
+}
+
+.delete-btn-custom:active {
+    transform: scale(0.95);
+}
+
+/* Dark mode support for delete button */
+body.dark-mode .delete-btn-custom {
+    color: #ff6b6b;
+}
+
+body.dark-mode .delete-btn-custom:hover {
+    background-color: #ff6b6b;
+    color: var(--background-dark);
+}
+
+/* ==================== */
+/* Enhanced Cart Page Dark Mode */
+/* ==================== */
+
+body.dark-mode #cart-page-container {
+    background-color: var(--background-dark);
+    color: var(--text-dark-mode);
+}
+
+body.dark-mode #cart-page-container .card {
+    background-color: var(--card-background-dark);
+    color: var(--text-dark-mode);
+    border-color: var(--border-dark);
+}
+
+body.dark-mode #cart-page-container .card-header {
+    background-color: var(--navbar-dark) !important;
+    color: var(--text-dark-mode) !important;
+    border-bottom-color: var(--border-dark);
+}
+
+body.dark-mode #cart-page-container .table {
+    color: var(--text-dark-mode);
+    background-color: var(--card-background-dark);
+}
+
+body.dark-mode #cart-page-container .table th,
+body.dark-mode #cart-page-container .table td {
+    background-color: var(--card-background-dark);
+    color: var(--text-dark-mode);
+    border-color: var(--border-dark);
+}
+
+body.dark-mode #cart-page-container .table-hover tbody tr:hover {
+    background-color: var(--secondary-color-dark);
+}
+
+body.dark-mode #cart-page-container .btn-outline-secondary {
+    color: var(--text-dark-mode);
+    border-color: var(--border-dark);
+    background-color: transparent;
+}
+
+body.dark-mode #cart-page-container .btn-outline-secondary:hover {
+    background-color: var(--primary-color-dark);
+    border-color: var(--primary-color-dark);
+    color: var(--background-dark);
+}
+
+body.dark-mode #cart-page-container .form-control {
+    background-color: var(--background-dark);
+    color: var(--text-dark-mode);
+    border-color: var(--border-dark);
+}
+
+body.dark-mode #cart-page-container .form-control:focus {
+    background-color: var(--background-dark);
+    color: var(--text-dark-mode);
+    border-color: var(--primary-color-dark);
+}
+
+body.dark-mode #cart-page-container .list-group-item {
+    background-color: var(--card-background-dark);
+    color: var(--text-dark-mode);
+    border-color: var(--border-dark);
+}
+
+body.dark-mode .payment-option {
+    background-color: var(--card-background-dark);
+    border-color: var(--border-dark);
+    color: var(--text-dark-mode);
+}
+
+body.dark-mode .payment-option:hover {
+    background-color: var(--primary-color-dark);
+    border-color: var(--primary-color-dark);
+    color: var(--background-dark);
+}
+
+body.dark-mode #cart-empty-state {
+    color: var(--text-dark-mode);
+}
+
+body.dark-mode #cart-empty-state .text-muted {
+    color: var(--text-dark-mode) !important;
+}
+
+
+
+
+
+/* Authentication Styles */
+.login-card,
+.register-card {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    border: none;
+    border-radius: 15px;
+}
+
+.auth-bg {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+}
+
+/* Admin Panel Enhancements */
+.admin-stats {
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    color: white;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-bottom: 0;
+}
+
+.stat-label {
+    opacity: 0.9;
+    font-size: 0.9rem;
+}
+
+/* Responsive Admin */
+@media (max-width: 768px) {
+    .admin-sidebar {
+        min-height: auto;
+    }
+
+    .stat-number {
+        font-size: 2rem;
+    }
+}
+
+/* Dark Mode Support for Admin */
+body.dark-mode .admin-content {
+    background: var(--dark-bg);
+    color: var(--dark-text);
+}
+
+body.dark-mode .card {
+    background: var(--dark-card-bg);
+    border-color: #495057;
+}
+
+body.dark-mode .table {
+    color: var(--dark-text);
+}
+
+/* style.css additions for product zoom */
+.product-card .product-image-wrapper {
+    overflow: hidden;
+    /* Ensures the zoomed image doesn't spill out */
+    display: block;
+    /* Make sure the anchor takes full space */
+}
+
+.product-card .card-img-top {
+    transition: transform 0.3s ease-in-out;
+    /* Smooth transition for zoom */
+}
+
+.product-card .product-image-wrapper:hover .card-img-top {
+    transform: scale(1.1);
+    /* Zooms in to 110% on hover */
+}
+
+
+
+
+/* 
+///////////////////////////////////////  */
+
+/* style.css additions for preloader */
+
+/* ///////////////////////////////////////  */
+:root {
+    --primary-color: #A34E7B;
+    ;
+    /* Example violet/purple */
+    --secondary-color: #F8E8F5;
+    /* Lighter shade */
+    --text-color: #333;
+    --background-color: #fff;
+    --navbar-bg: #fff;
+    --footer-bg: #343a40;
+    --footer-text: #f8f9fa;
+    --link-hover-color: #6a0dad;
+
+
+}
+
+
+
+
+/* style.css additions for product color options */
+.product-color-option {
+    display: inline-block;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    border: 1px solid #ccc;
+    margin-right: 8px;
+    cursor: pointer;
+    transition: transform 0.2s ease-in-out, border-color 0.2s ease-in-out;
+    vertical-align: middle;
+    position: relative;
+    /* For custom checkmark or text */
+}
+
+.product-color-option.small {
+    width: 20px;
+    height: 20px;
+    font-size: 10px;
+    /* For text inside small circles */
+    line-height: 20px;
+}
+
+.product-color-option:hover {
+    transform: scale(1.1);
+    border-color: var(--primary-color);
+}
+
+.product-color-option.selected {
+    border: 2px solid var(--primary-color);
+    transform: scale(1.05);
+    box-shadow: 0 0 0 2px var(--secondary-color);
+    /* Added subtle highlight */
+}
+
+/* Adjust for dark mode if needed */
+body.dark-mode .product-color-option {
+    border-color: #555;
+}
+
+body.dark-mode .product-color-option.selected {
+    box-shadow: 0 0 0 2px var(--primary-color);
+    /* Use primary or similar for dark mode highlight */
+}
+
+
+
+
+
+/* style.css additions for product detail page image zoom */
+.product-image-zoom-container {
+    position: relative;
+    overflow: hidden;
+    cursor: crosshair;
+    /* Indicates a zoomable area */
+    border: 1px solid #ddd;
+    border-radius: 0.25rem;
+}
+
+.product-image-zoom-container img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.magnifier-lens {
+    position: absolute;
+    border: 1px solid #aaa;
+    /* box-shadow: 0 0 8px rgba(0, 0, 0, 0.3); */
+    /* Optional: Add a shadow to the lens */
+    background-repeat: no-repeat;
+    display: none;
+    /* Hidden by default */
+    pointer-events: none;
+    /* Allows mouse events to pass through to the image */
+    width: 150px;
+    /* Size of the magnifying glass lens */
+    height: 150px;
+    border-radius: 50%;
+    /* Makes the lens circular */
+    transform: translate(-50%, -50%);
+    /* Centers the lens on the cursor */
+    z-index: 10;
+    background-color: rgba(255, 255, 255, 0.2);
+    /* Slightly transparent background for the lens */
+}
+
+body.dark-mode .product-image-zoom-container {
+    border-color: #555;
+}
+
+body.dark-mode .magnifier-lens {
+    border-color: #888;
+    background-color: rgba(0, 0, 0, 0.2);
+}

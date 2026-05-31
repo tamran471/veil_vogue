@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veil & Vogue - Contact-us</title>
+    <link rel="Icon" type="Image/png" href="icons/logo.png">
+
+    <!-- Bootstrap CSS Link -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <!-- Font Awesome (for icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+        integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- Custom CSS Link -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+
+    <!-- ==================== -->
+    <!-- Navigation Bar -->
+    <!-- ==================== -->
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-white py-3 shadow-sm fixed-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <img src="images/logo.png" alt="Veil & Vogue Logo" height="40" class="me-2">
+                <span class="fw-bold fs-4" style="color: var(--primary-color);">Veil & Vogue</span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="shop.html">Shop</a>
+                    </li>
+
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownCategories" role="button"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                            Categories
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="navbarDropdownCategories">
+                            <!-- Hijabs Dropdown -->
+                            <li class="dropdown-submenu">
+                                <a class="dropdown-item dropdown-toggle" href="#">Hijabs</a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="shop.html?category=Georgette">Georgette
+                                            Hijabs</a></li>
+                                    <li><a class="dropdown-item" href="shop.html?category=Chiffon">Chiffon Hijabs</a>
+                                    </li>
+                                    <li><a class="dropdown-item" href="shop.html?category=Lawn">Lawn Hijabs</a></li>
+                                    <li><a class="dropdown-item" href="shop.html?category=Crinkle">Crinkle Hijabs</a>
+                                    </li>
+                                    <li><a class="dropdown-item" href="shop.html?category=Jersey">Jersey Hijabs</a></li>
+                                    <li>
+                                        <hr class="dropdown-divider">
+                                    </li>
+                                    <li><a class="dropdown-item" href="shop.html?category=Hijabs">All Hijabs</a>
+                                    </li>
+                                </ul>
+                            </li>
+                            <!-- Abayas Dropdown -->
+                            <li class="dropdown-submenu">
+                                <a class="dropdown-item dropdown-toggle" href="#">Abayas</a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="shop.html?category=Silk">Silk Abayas</a>
+                                    </li>
+                                    <li><a class="dropdown-item" href="shop.html?category=Georgette">Georgette
+                                            Abayas</a></li>
+                                    <li><a class="dropdown-item" href="shop.html?category=Printed">Printed
+                                            Abayas</a></li>
+                                    <li><a class="dropdown-item" href="shop.html?category=Kaftan">Kaftan
+                                            Abayas</a></li>
+                                    <li><a class="dropdown-item" href="shop.html?category=Embroidered">Embroidered
+                                            Abayas</a></li>
+                                    <li><a class="dropdown-item" href="shop.html?category=Fancy">Fancy Abayas</a>
+                                    </li>
+                                    <li><a class="dropdown-item" href="shop.html?category=Open">Open Abayas</a>
+                                    </li>
+                                    <li>
+                                        <hr class="dropdown-divider">
+                                    </li>
+                                    <li><a class="dropdown-item" href="shop.html?category=Abayas">All Abayas</a>
+                                    </li>
+                                </ul>
+                            </li>
+                            <!-- Niqabs Dropdown -->
+                            <li class="dropdown-submenu">
+                                <a class="dropdown-item dropdown-toggle" href="#">Niqabs</a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="shop.html?category=Saudi">Saudi Niqab</a></li>
+                                    <li><a class="dropdown-item" href="shop.html?category=Half">Half Niqab</a></li>
+                                    <li>
+                                        <hr class="dropdown-divider">
+                                    </li>
+                                    <li><a class="dropdown-item" href="shop.html?category=Niqabs">All Niqabs</a>
+                                    </li>
+                                </ul>
+                            </li>
+                            <!-- Scrunchies Dropdown -->
+                            <li class="dropdown-submenu">
+                                <a class="dropdown-item dropdown-toggle" href="#">Scrunchies</a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="shop.html?category=Normal">Normal Scrunchie</a>
+                                    </li>
+                                    <li><a class="dropdown-item" href="shop.html?category=Large">Large Scrunchie</a>
+                                    </li>
+                                    <li><a class="dropdown-item" href="shop.html?category=Dual-Color">Dual Color
+                                            Scrunchie</a></li>
+                                    <li><a class="dropdown-item" href="shop.html?category=Zip">Zip Scrunchie</a></li>
+                                    <li><a class="dropdown-item" href="shop.html?category=Keychain">Keychain
+                                            Scrunchie</a></li>
+                                    <li>
+                                        <hr class="dropdown-divider">
+                                    </li>
+                                    <li><a class="dropdown-item" href="shop.html?category=Scrunchies">All
+                                            Scrunchies</a></li>
+                                </ul>
+                            </li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <!-- Accessories Dropdown -->
+                            <li class="dropdown-submenu">
+                                <a class="dropdown-item dropdown-toggle" href="#">Accessories</a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="shop.html?category=Hijab Accessories">Hijab
+                                            Accessories</a></li>
+                                    <li><a class="dropdown-item" href="shop.html?category=Hair Accessories">Hair
+                                            Accessories</a></li>
+                                    <li>
+                                        <hr class="dropdown-divider">
+                                    </li>
+                                    <li><a class="dropdown-item" href="shop.html?category=Accessories">All
+                                            Accessories</a></li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>
+
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact Us</a>
+                    </li>
+                </ul>
+
+
+                <!-- In your navbar, e.g., inside <div class="collapse navbar-collapse" id="navbarNav"> -->
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <!-- Existing nav items -->
+                </ul>
+                <form class="d-flex" id="searchForm">
+                    <input class="form-control me-2" type="search" placeholder="Search products..." aria-label="Search"
+                        id="searchInput">
+                    <button class="btn btn-primary-custom" type="submit">Search</button>
+                </form>
+
+
+
+                <div class="d-flex">
+                    <a href="cart.html" class="nav-link me-3">
+                        <i class="fas fa-shopping-cart"></i> Cart (<span id="cart-item-count">0</span>)
+                    </a>
+                    <a href="admin.html" class="nav-link">
+                        <i class="fas fa-user-shield"></i> Admin
+                    </a>
+
+                    <button id="modeToggle" class="btn btn-sm btn-outline-dark">🌙</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <br> <br> <br>
+
+    <!-- Main Content for Contact Page -->
+    <div class="container my-5" id="contact-page-container">
+        <h1 class="text-center mb-4 display-4 fw-bold" style="color: var(--primary-color);">Get in Touch</h1>
+        <p class="text-center lead mb-5">
+            We'd love to hear from you! Whether you have a question about our products, need assistance with an order,
+            or just want to give feedback, please don't hesitate to reach out.
+        </p>
+
+        <div class="row g-4">
+            <!-- Contact Form -->
+            <div class="col-lg-7">
+                <div class="card shadow-sm p-4 h-100">
+                    <h3 class="card-title fw-bold mb-4">Send Us a Message</h3>
+                    <form id="contactForm">
+                        <div class="mb-3">
+                            <label for="contactName" class="form-label">Your Name</label>
+                            <input type="text" class="form-control" id="contactName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="contactEmail" class="form-label">Your Email</label>
+                            <input type="email" class="form-control" id="contactEmail" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="contactSubject" class="form-label">Subject</label>
+                            <input type="text" class="form-control" id="contactSubject">
+                        </div>
+                        <div class="mb-3">
+                            <label for="contactMessage" class="form-label">Message</label>
+                            <textarea class="form-control" id="contactMessage" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary-custom w-100">Submit Message</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Contact Information -->
+            <div class="col-lg-5">
+                <div class="card shadow-sm p-4 h-100">
+                    <h3 class="card-title fw-bold mb-4">Our Details</h3>
+                    <ul class="list-unstyled contact-info">
+                        <li class="mb-3">
+                            <i class="fas fa-map-marker-alt fa-fw me-3" style="color: var(--primary-color);"></i>
+                            <span>123 Fashion Lane, Style City, FF 00000, Pakistan</span>
+                        </li>
+                        <li class="mb-3">
+                            <i class="fas fa-phone fa-fw me-3" style="color: var(--primary-color);"></i>
+                            <span><a href="tel:+923001234567" class="text-decoration-none" style="color: inherit;">+92
+                                    300 1234567</a></span>
+                        </li>
+                        <li class="mb-3">
+                            <i class="fas fa-envelope fa-fw me-3" style="color: var(--primary-color);"></i>
+                            <span><a href="mailto:info@veilvogue.com" class="text-decoration-none"
+                                    style="color: inherit;">info@veilvogue.com</a></span>
+                        </li>
+                        <li class="mb-3">
+                            <i class="fas fa-clock fa-fw me-3" style="color: var(--primary-color);"></i>
+                            <span>Mon - Fri: 9:00 AM - 5:00 PM (PST)</span>
+                        </li>
+                    </ul>
+
+                    <h4 class="fw-bold mt-4 mb-3">Find Us on Map</h4>
+                    <div class="map-container rounded overflow-hidden">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3401.769018617882!2d74.30400518501066!3d31.579435052959827!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39191c01e6a6e8df%3A0x6a0f02e6a32d677!2sMinar-e-Pakistan!5e0!3m2!1sen!2spk!4v1701000000000!5m2!1sen!2spk"
+                            width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/923001234567" class="floating-whatsapp" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white pt-5 pb-4">
+        <div class="container text-center text-md-start">
+            <div class="row text-center text-md-start">
+                <div class="col-md-3 col-lg-3 col-xl-3 mx-auto mt-3">
+                    <h5 class="text-uppercase mb-4 font-weight-bold" style="color: var(--primary-color);">Veil & Vogue
+                    </h5>
+                    <p>Your one-stop shop for premium modest fashion. We believe in elegance, comfort, and unique
+                        designs.</p>
+                </div>
+
+                <div class="col-md-2 col-lg-2 col-xl-2 mx-auto mt-3">
+                    <h5 class="text-uppercase mb-4 font-weight-bold" style="color: var(--primary-color);">Products</h5>
+                    <p><a href="shop.html?category=Hijabs" class="text-white text-decoration-none">Hijabs</a></p>
+                    <p><a href="shop.html?category=Abayas" class="text-white text-decoration-none">Abayas</a></p>
+                    <p><a href="shop.html?category=Niqabs" class="text-white text-decoration-none">Niqabs</a></p>
+                    <p><a href="shop.html?category=Accessories" class="text-white text-decoration-none">Accessories</a>
+                    </p>
+                </div>
+
+                <div class="col-md-3 col-lg-2 col-xl-2 mx-auto mt-3">
+                    <h5 class="text-uppercase mb-4 font-weight-bold" style="color: var(--primary-color);">Useful Links
+                    </h5>
+                    <p><a href="index.html" class="text-white text-decoration-none">Home</a></p>
+                    <p><a href="shop.html" class="text-white text-decoration-none">Shop</a></p>
+                    <p><a href="about.html" class="text-white text-decoration-none">About Us</a></p>
+                    <p><a href="contact.html" class="text-white text-decoration-none">Contact Us</a></p>
+                    <p><a href="#" class="text-white text-decoration-none">My Account</a></p>
+                </div>
+
+                <div class="col-md-4 col-lg-3 col-xl-3 mx-auto mt-3">
+                    <h5 class="text-uppercase mb-4 font-weight-bold" style="color: var(--primary-color);">Contact</h5>
+                    <p><i class="fas fa-home me-3"></i> 123 Fashion Lane, Style City</p>
+                    <p><i class="fas fa-envelope me-3"></i> info@veilvogue.com</p>
+                    <p><i class="fas fa-phone me-3"></i> +92 300 1234567</p>
+                    <p><i class="fas fa-print me-3"></i> +92 300 7654321</p>
+                </div>
+            </div>
+
+            <hr class="mb-4">
+
+            <div class="row align-items-center">
+                <div class="col-md-7 col-lg-8">
+                    <p>Copyright ©2023 All rights reserved by:
+                        <a href="#" style="text-decoration: none;"><strong class="text-white">Veil & Vogue</strong></a>
+                    </p>
+                </div>
+                <div class="col-md-5 col-lg-4">
+                    <div class="text-center text-md-end">
+                        <ul class="list-unstyled list-inline">
+                            <li class="list-inline-item">
+                                <a href="https://www.facebook.com/profile.php?id=61572573308087"
+                                    class="btn-floating btn-sm text-white" style="font-size: 23px;"><i
+                                        class="fab fa-facebook"></i></a>
+                            </li>
+                            <li class="list-inline-item">
+                                <a href="#" class="btn-floating btn-sm text-white" style="font-size: 23px;"><i
+                                        class="fab fa-twitter"></i></a>
+                            </li>
+                            <li class="list-inline-item">
+                                <a href="#" class="btn-floating btn-sm text-white" style="font-size: 23px;"><i
+                                        class="fab fa-tiktok"></i></a>
+                            </li>
+                            <li class="list-inline-item">
+                                <a href="#" class="btn-floating btn-sm text-white" style="font-size: 23px;"><i
+                                        class="fab fa-linkedin-in"></i></a>
+                            </li>
+                            <li class="list-inline-item">
+                                <a href="https://www.instagram.com/_veilandvogue?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
+                                    class="btn-floating btn-sm text-white" style="font-size: 23px;"><i
+                                        class="fab fa-instagram"></i></a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+    <script src="script.js"></script>
+    <script>
+        // Specific script for contact form submission
+        document.addEventListener('DOMContentLoaded', () => {
+            const contactForm = document.getElementById('contactForm');
+            if (contactForm) {
+                contactForm.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    // In a real application, you would send this data to a backend server.
+                    // For now, we'll just log it and show an alert.
+                    const name = document.getElementById('contactName').value;
+                    const email = document.getElementById('contactEmail').value;
+                    const subject = document.getElementById('contactSubject').value;
+                    const message = document.getElementById('contactMessage').value;
+
+                    console.log('Contact Form Submitted:');
+                    console.log(`Name: ${name}`);
+                    console.log(`Email: ${email}`);
+                    console.log(`Subject: ${subject}`);
+                    console.log(`Message: ${message}`);
+
+                    alert('Thank you for your message! We will get back to you shortly.');
+                    contactForm.reset(); // Clear the form
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

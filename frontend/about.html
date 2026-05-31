@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veil & Vogue - About us</title>
+    <link rel="Icon" type="Image/png" href="icons/logo.png">
+
+    <!-- Bootstrap CSS Link -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <!-- Font Awesome (for icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+        integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- Custom CSS Link -->
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Optional: Add specific styles for the about page if needed */
+        .about-us-hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('images/about-hero.jpg') no-repeat center center;
+            background-size: cover;
+            color: white;
+            padding: 100px 0;
+            margin-top: 70px;
+            /* Adjust based on navbar height */
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+        }
+
+        .about-us-hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+        }
+
+        .about-section {
+            padding: 60px 0;
+        }
+
+        .story-img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .values-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        /* Dark mode adjustments for about page */
+        body.dark-mode .about-us-hero {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('images/about-hero.jpg');
+            /* Darker overlay in dark mode */
+            color: #e0e0e0;
+        }
+
+        body.dark-mode .about-section {
+            background-color: #1a1a1a;
+            color: #e0e0e0;
+        }
+
+        body.dark-mode .card {
+            background-color: #2b2b2b;
+            color: #e0e0e0;
+            border-color: #444;
+        }
+
+        body.dark-mode .values-icon {
+            color: var(--primary-color-dark-mode, var(--primary-color));
+            /* Use a darker primary color if defined for dark mode */
+        }
+    </style>
+</head>
+
+
+<body class="d-flex flex-column min-vh-100">
+
+    <!-- ==================== -->
+    <!-- Navigation Bar (Copy from cart.html) -->
+    <!-- ==================== -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white py-3 shadow-sm fixed-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <img src="images/logo.png" alt="Veil & Vogue Logo" height="40" class="me-2">
+                <span class="fw-bold fs-4" style="color: var(--primary-color);">Veil & Vogue</span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" aria-current="page" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="shop.html">Shop</a>
+                    </li>
+
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownCategories" role="button"
+                            data-bs-toggle="dropdown" aria-expanded="false">
+                            Categories
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="navbarDropdownCategories">
+                            <!-- Hijabs Dropdown -->
+                            <li class="dropdown-submenu">
+                                <a class="dropdown-item dropdown-toggle" href="#">Hijabs</a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="shop.html?category=Georgette">Georgette
+                                            Hijabs</a></li>
+                                    <li><a class="dropdown-item" href="shop.html?category=Chiffon">Chiffon Hijabs</a>
+                                    </li>
+                                    <li><a class="dropdown-item" href="shop.html?category=Lawn">Lawn Hijabs</a></li>
+                                    <li><a class="dropdown-item" href="shop.html?category=Crinkle">Crinkle Hijabs</a>
+                                    </li>
+                                    <li><a class="dropdown-item" href="shop.html?category=Jersey">Jersey Hijabs</a></li>
+                                    <li>
+                                        <hr class="dropdown-divider">
+                                    </li>
+                                    <li><a class="dropdown-item" href="shop.html?category=Hijabs">All Hijabs</a>
+                                    </li>
+                                </ul>
+                            </li>
+                            <!-- Abayas Dropdown -->
+                            <li class="dropdown-submenu">
+                                <a class="dropdown-item dropdown-toggle" href="#">Abayas</a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="shop.html?category=Silk">Silk Abayas</a>
+                                    </li>
+                                    <li><a class="dropdown-item" href="shop.html?category=Georgette">Georgette
+                                            Abayas</a></li>
+                                    <li><a class="dropdown-item" href="shop.html?category=Printed">Printed
+                                            Abayas</a></li>
+                                    <li><a class="dropdown-item" href="shop.html?category=Kaftan">Kaftan
+                                            Abayas</a></li>
+                                    <li><a class="dropdown-item" href="shop.html?category=Embroidered">Embroidered
+                                            Abayas</a></li>
+                                    <li><a class="dropdown-item" href="shop.html?category=Fancy">Fancy Abayas</a>
+                                    </li>
+                                    <li><a class="dropdown-item" href="shop.html?category=Open">Open Abayas</a>
+                                    </li>
+                                    <li>
+                                        <hr class="dropdown-divider">
+                                    </li>
+                                    <li><a class="dropdown-item" href="shop.html?category=Abayas">All Abayas</a>
+                                    </li>
+                                </ul>
+                            </li>
+                            <!-- Niqabs Dropdown -->
+                            <li class="dropdown-submenu">
+                                <a class="dropdown-item dropdown-toggle" href="#">Niqabs</a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="shop.html?category=Saudi">Saudi Niqab</a></li>
+                                    <li><a class="dropdown-item" href="shop.html?category=Half">Half Niqab</a></li>
+                                    <li>
+                                        <hr class="dropdown-divider">
+                                    </li>
+                                    <li><a class="dropdown-item" href="shop.html?category=Niqabs">All Niqabs</a>
+                                    </li>
+                                </ul>
+                            </li>
+                            <!-- Scrunchies Dropdown -->
+                            <li class="dropdown-submenu">
+                                <a class="dropdown-item dropdown-toggle" href="#">Scrunchies</a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="shop.html?category=Normal">Normal Scrunchie</a>
+                                    </li>
+                                    <li><a class="dropdown-item" href="shop.html?category=Large">Large Scrunchie</a>
+                                    </li>
+                                    <li><a class="dropdown-item" href="shop.html?category=Dual-Color">Dual Color
+                                            Scrunchie</a></li>
+                                    <li><a class="dropdown-item" href="shop.html?category=Zip">Zip Scrunchie</a></li>
+                                    <li><a class="dropdown-item" href="shop.html?category=Keychain">Keychain
+                                            Scrunchie</a></li>
+                                    <li>
+                                        <hr class="dropdown-divider">
+                                    </li>
+                                    <li><a class="dropdown-item" href="shop.html?category=Scrunchies">All
+                                            Scrunchies</a></li>
+                                </ul>
+                            </li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <!-- Accessories Dropdown -->
+                            <li class="dropdown-submenu">
+                                <a class="dropdown-item dropdown-toggle" href="#">Accessories</a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="shop.html?category=Hijab Accessories">Hijab
+                                            Accessories</a></li>
+                                    <li><a class="dropdown-item" href="shop.html?category=Hair Accessories">Hair
+                                            Accessories</a></li>
+                                    <li>
+                                        <hr class="dropdown-divider">
+                                    </li>
+                                    <li><a class="dropdown-item" href="shop.html?category=Accessories">All
+                                            Accessories</a></li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>
+
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="about.html">About Us</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact Us</a>
+                    </li>
+                </ul>
+
+
+                <!-- In your navbar, e.g., inside <div class="collapse navbar-collapse" id="navbarNav"> -->
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <!-- Existing nav items -->
+                </ul>
+                <form class="d-flex" id="searchForm">
+                    <input class="form-control me-2" type="search" placeholder="Search products..." aria-label="Search"
+                        id="searchInput">
+                    <button class="btn btn-primary-custom" type="submit">Search</button>
+                </form>
+
+
+
+                <div class="d-flex">
+                    <a href="cart.html" class="nav-link me-3">
+                        <i class="fas fa-shopping-cart"></i> Cart (<span id="cart-item-count">0</span>)
+                    </a>
+                    <a href="admin.html" class="nav-link">
+                        <i class="fas fa-user-shield"></i> Admin
+                    </a>
+
+                    <button id="modeToggle" class="btn btn-sm btn-outline-dark">🌙</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content for About Us -->
+    <main class="flex-grow-1">
+        <!-- Hero Section for About Us -->
+        <section class="about-us-hero text-center d-flex align-items-center justify-content-center">
+            <div class="container">
+                <h1 class="display-1 fw-bold mb-3">About Veil & Vogue</h1>
+                <p class="lead">Discover our journey and commitment to modest fashion excellence.</p>
+            </div>
+        </section>
+
+        <!-- Our Story Section -->
+        <section class="about-section bg-light py-5">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-md-6 mb-4 mb-md-0">
+                        <h2 class="display-6 fw-bold mb-4" style="color: var(--primary-color);">Our Story</h2>
+                        <p class="lead">Welcome to Veil & Vogue, where timeless elegance meets contemporary style. Our
+                            journey began with a simple yet powerful vision: to provide women with modest wear that
+                            doesn't compromise on style, comfort, or quality.</p>
+                        <p>Founded on the principles of grace and empowerment, Veil & Vogue emerged from a passion for
+                            creating fashion that celebrates individuality while honoring personal values. We believe
+                            that modesty is a form of self-expression, and every piece we offer is designed to help you
+                            embrace your unique identity with confidence.</p>
+                        <p>From exquisitely crafted hijabs to elegantly designed abayas and accessories, each item in
+                            our collection is carefully curated to reflect the highest standards of craftsmanship and
+                            design. We are committed to sourcing premium fabrics and working with skilled artisans to
+                            bring you pieces that are not just beautiful, but also durable and comfortable.</p>
+                    </div>
+                    <div class="col-md-6 text-center">
+                        <img src="images/about-story.jpg" alt="Our Story" class="story-img">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Our Mission & Vision Section -->
+        <section class="about-section py-5">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-6 mb-4">
+                        <div class="card p-4 h-100 shadow-sm border-0 text-center">
+                            <i class="fas fa-bullseye values-icon"></i>
+                            <h3 class="fw-bold mb-3" style="color: var(--primary-color);">Our Mission</h3>
+                            <p class="lead">To empower women globally through modest fashion that embodies elegance,
+                                comfort, and confidence, while promoting ethical practices and exceptional quality.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <div class="card p-4 h-100 shadow-sm border-0 text-center">
+                            <i class="fas fa-eye values-icon"></i>
+                            <h3 class="fw-bold mb-3" style="color: var(--primary-color);">Our Vision</h3>
+                            <p class="lead">To be the leading online destination for modest wear, recognized for our
+                                innovative designs, unparalleled customer experience, and unwavering commitment to
+                                empowering women.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Our Values Section -->
+        <section class="about-section bg-light py-5">
+            <div class="container text-center">
+                <h2 class="display-6 fw-bold mb-5" style="color: var(--primary-color);">Our Core Values</h2>
+                <div class="row">
+                    <div class="col-md-4 mb-4">
+                        <div class="card p-4 h-100 shadow-sm border-0">
+                            <i class="fas fa-gem values-icon"></i>
+                            <h4 class="fw-bold mb-3">Quality & Craftsmanship</h4>
+                            <p>We are dedicated to offering products made from the finest materials with meticulous
+                                attention to detail, ensuring lasting beauty and comfort.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="card p-4 h-100 shadow-sm border-0">
+                            <i class="fas fa-lightbulb values-icon"></i>
+                            <h4 class="fw-bold mb-3">Innovation & Style</h4>
+                            <p>We constantly seek new designs and trends to provide fresh, stylish, and contemporary
+                                modest wear that keeps you ahead of the curve.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="card p-4 h-100 shadow-sm border-0">
+                            <i class="fas fa-heart values-icon"></i>
+                            <h4 class="fw-bold mb-3">Customer Empowerment</h4>
+                            <p>Your satisfaction and confidence are our top priorities. We are committed to an
+                                exceptional shopping experience and fostering a community of empowered women.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="py-5 text-center bg-primary-custom text-white">
+            <div class="container">
+                <h2 class="display-5 fw-bold mb-3">Ready to explore our collection?</h2>
+                <p class="lead mb-4">Step into the world of Veil & Vogue and redefine your modest style.</p>
+                <a href="shop.html" class="btn btn-light btn-lg rounded-pill px-5 py-3 shadow-lg">Shop Now</a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Floating WhatsApp Icon -->
+    <a href="https://wa.me/yourphonenumber" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Footer (Copy from cart.html) -->
+    <footer class="bg-dark text-white py-4 mt-auto">
+        <div class="container text-center">
+            <p>&copy; 2024 Veil & Vogue. All rights reserved.</p>
+            <div class="social-icons mt-3">
+                <a href="#" class="text-white mx-2"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.instagram.com/veilnvogue_pk?igsh=MXFndXJ0NjdyeXAxYg==" class="text-white mx-2"><i
+                        class="fab fa-instagram"></i></a>
+                <a href="#" class="text-white mx-2"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+    </footer>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+
+    <script src="js/script.js"></script>
+
+    <script src="js/admin.js"></script>
+
+</body>
+
+</html>

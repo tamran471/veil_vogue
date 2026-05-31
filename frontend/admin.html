@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Veil & Vogue</title>
+    <link rel="icon" type="image/png" href="icons/logo.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .admin-sidebar {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            min-height: 100vh;
+            position: fixed;
+            width: 250px;
+        }
+
+        .admin-main {
+            margin-left: 250px;
+            width: calc(100% - 250px);
+        }
+
+        .admin-sidebar .nav-link {
+            color: #ecf0f1;
+            padding: 12px 20px;
+            margin: 5px 0;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        .admin-sidebar .nav-link:hover,
+        .admin-sidebar .nav-link.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .stat-card {
+            border: none;
+            border-radius: 10px;
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .admin-content {
+            background: #f8f9fa;
+            min-height: 100vh;
+        }
+
+        .product-image-admin {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container-fluid p-0">
+        <div class="row g-0">
+            <!-- Sidebar -->
+            <div class="col-md-3 col-lg-2 admin-sidebar p-0">
+                <div class="p-3 text-center border-bottom">
+                    <img src="images/logo.png" alt="Logo" height="40" class="mb-2">
+                    <h5 class="mb-0">Veil & Vogue Admin</h5>
+                    <small id="adminWelcome">Welcome, Admin</small>
+                </div>
+
+                <nav class="nav flex-column p-3">
+                    <a class="nav-link active" href="#" data-section="dashboard">
+                        <i class="fas fa-tachometer-alt me-2"></i>Dashboard
+                    </a>
+                    <a class="nav-link" href="#" data-section="products">
+                        <i class="fas fa-box me-2"></i>Products
+                    </a>
+                    <a class="nav-link" href="#" data-section="orders">
+                        <i class="fas fa-shopping-cart me-2"></i>Orders
+                    </a>
+                    <a class="nav-link" href="#" data-section="customers">
+                        <i class="fas fa-users me-2"></i>Customers
+                    </a>
+                    <a class="nav-link" href="#" data-section="inventory">
+                        <i class="fas fa-warehouse me-2"></i>Inventory
+                    </a>
+                    <div class="mt-4 pt-3 border-top">
+                        <a class="nav-link text-warning" href="index.html">
+                            <i class="fas fa-store me-2"></i>View Store
+                        </a>
+                        <button class="nav-link text-danger" id="adminLogout">
+                            <i class="fas fa-sign-out-alt me-2"></i>Logout
+                        </button>
+                    </div>
+                </nav>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-md-9 col-lg-10 admin-main p-0">
+                <div class="admin-content p-4">
+                    <!-- Dashboard Section -->
+                    <div id="dashboard-section">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h2 class="fw-bold">Dashboard Overview</h2>
+                            <div class="btn-group">
+                                <button class="btn btn-outline-primary active" data-period="today">Today</button>
+                                <button class="btn btn-outline-primary" data-period="week">Week</button>
+                                <button class="btn btn-outline-primary" data-period="month">Month</button>
+                            </div>
+                        </div>
+
+                        <!-- Stats Cards -->
+                        <div class="row mb-4">
+                            <div class="col-xl-3 col-md-6 mb-4">
+                                <div class="card stat-card border-primary">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between">
+                                            <div>
+                                                <h6 class="card-title text-muted">Total Revenue</h6>
+                                                <h3 class="fw-bold" id="totalRevenue">PKR 0</h3>
+                                            </div>
+                                            <div class="align-self-center">
+                                                <i class="fas fa-dollar-sign fa-2x text-primary"></i>
+                                            </div>
+                                        </div>
+                                        <small class="text-success" id="revenueChange"><i
+                                                class="fas fa-arrow-up me-1"></i>0% from last period</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-3 col-md-6 mb-4">
+                                <div class="card stat-card border-success">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between">
+                                            <div>
+                                                <h6 class="card-title text-muted">Total Orders</h6>
+                                                <h3 class="fw-bold" id="totalOrders">0</h3>
+                                            </div>
+                                            <div class="align-self-center">
+                                                <i class="fas fa-shopping-cart fa-2x text-success"></i>
+                                            </div>
+                                        </div>
+                                        <small class="text-success" id="ordersChange"><i
+                                                class="fas fa-arrow-up me-1"></i>0% from last period</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-3 col-md-6 mb-4">
+                                <div class="card stat-card border-warning">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between">
+                                            <div>
+                                                <h6 class="card-title text-muted">Total Customers</h6>
+                                                <h3 class="fw-bold" id="totalCustomers">0</h3>
+                                            </div>
+                                            <div class="align-self-center">
+                                                <i class="fas fa-users fa-2x text-warning"></i>
+                                            </div>
+                                        </div>
+                                        <small class="text-success" id="customersChange"><i
+                                                class="fas fa-arrow-up me-1"></i>0% from last period</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-xl-3 col-md-6 mb-4">
+                                <div class="card stat-card border-info">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between">
+                                            <div>
+                                                <h6 class="card-title text-muted">Low Stock Items</h6>
+                                                <h3 class="fw-bold" id="lowStockItems">0</h3>
+                                            </div>
+                                            <div class="align-self-center">
+                                                <i class="fas fa-exclamation-triangle fa-2x text-info"></i>
+                                            </div>
+                                        </div>
+                                        <small class="text-danger">Need attention</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Charts and Recent Activity -->
+                        <div class="row">
+                            <div class="col-lg-8 mb-4">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5 class="card-title mb-0">Sales Overview</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <canvas id="salesChart" height="250"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 mb-4">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5 class="card-title mb-0">Recent Orders</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div id="recentOrdersList">
+                                            <p class="text-muted text-center">Loading orders...</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Products Section -->
+                    <div id="products-section" class="d-none">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h2 class="fw-bold">Product Management</h2>
+                            <button class="btn btn-primary-custom" data-bs-toggle="modal"
+                                data-bs-target="#addProductModal">
+                                <i class="fas fa-plus me-2"></i>Add New Product
+                            </button>
+                        </div>
+
+                        <!-- Products Table -->
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">All Products</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th>Image</th>
+                                                <th>Name</th>
+                                                <th>Category</th>
+                                                <th>Price</th>
+                                                <th>Stock</th>
+                                                <th>Status</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="productsTableBody">
+                                            <!-- Products will be loaded here -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Orders Section -->
+                    <div id="orders-section" class="d-none">
+                        <h2 class="fw-bold mb-4">Order Management</h2>
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">All Orders</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th>Order ID</th>
+                                                <th>Customer</th>
+                                                <th>Date</th>
+                                                <th>Amount</th>
+                                                <th>Status</th>
+                                                <th>Payment</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="ordersTableBody">
+                                            <!-- Orders will be loaded here -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Customers Section -->
+                    <div id="customers-section" class="d-none">
+                        <h2 class="fw-bold mb-4">Customer Management</h2>
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">All Customers</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th>Name</th>
+                                                <th>Email</th>
+                                                <th>Phone</th>
+                                                <th>Orders</th>
+                                                <th>Joined</th>
+                                                <th>Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="customersTableBody">
+                                            <!-- Customers will be loaded here -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Inventory Section -->
+                    <div id="inventory-section" class="d-none">
+                        <h2 class="fw-bold mb-4">Inventory Management</h2>
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0">Stock Overview</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th>Product</th>
+                                                <th>Category</th>
+                                                <th>Current Stock</th>
+                                                <th>Low Stock Alert</th>
+                                                <th>Status</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="inventoryTableBody">
+                                            <!-- Inventory will be loaded here -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Product Modal -->
+    <div class="modal fade" id="addProductModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Add New Product</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addProductForm" method="POST" action="../backend/auth/add_product.php">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Product Name</label>
+                                <input type="text" class="form-control" name="name" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Price (PKR)</label>
+                                <input type="number" class="form-control" name="price" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Main Category</label>
+                                <select class="form-select" name="mainCategory" required>
+                                    <option value="">Select Category</option>
+                                    <option value="Hijabs">Hijabs</option>
+                                    <option value="Abayas">Abayas</option>
+                                    <option value="Niqabs">Niqabs</option>
+                                    <option value="Scrunchies">Scrunchies</option>
+                                    <option value="Accessories">Accessories</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Sub Category</label>
+                                <input type="text" class="form-control" name="subCategory" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <textarea class="form-control" name="description" rows="3"></textarea>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Stock Quantity</label>
+                                <input type="number" class="form-control" name="stock" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Material</label>
+                                <input type="text" class="form-control" name="material">
+                            </div>
+                            </div>
+                        <div class="mb-3">
+                            <label class="form-label">Image URL</label>
+                            <input type="text" class="form-control" name="image"
+                                placeholder="images/products/product.jpg">
+                        </div>
+                    </form>
+
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary-custom" onclick="addNewProduct()">Add Product</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="js/auth.js"></script>
+
+    <script src="js/admin-enhanced.js"></script>
+
+
+
+</body>
+
+</html>

@@ -1,0 +1,9 @@
+# Local/private files
+backend/config/db.php
+*.log
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
